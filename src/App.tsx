@@ -1,24 +1,43 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { onAuthStateChanged } from 'firebase/auth';
+import { useEffect, useState } from 'react';
+import { auth } from './config/firebase';
+import Interventions from './pages/backoffice/Interventions';
+import Login from './pages/backoffice/Login';
+import ClientsFront from './pages/frontoffice/Clients';
+import ReparationsFront from './pages/frontoffice/Reparations';
 
 function App() {
+  const [user, setUser] = useState<any>(null);
+  const [frontOffice, setFrontOffice] = useState(false); // nouvel état pour FrontOffice
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  // Bouton pour basculer entre BackOffice et FrontOffice
+  if (frontOffice) {
+    return (
+      <div className="App">
+        <button onClick={() => setFrontOffice(false)}>← Retour BackOffice</button>
+        <ClientsFront />
+        <ReparationsFront />
+      </div>
+    );
+  }
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <button onClick={() => setFrontOffice(true)}>Accéder au FrontOffice</button>
+
+      {user ? (
+        <Interventions />
+      ) : (
+        <Login onLoginSuccess={() => setUser(auth.currentUser)} />
+      )}
     </div>
   );
 }
