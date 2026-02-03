@@ -84,7 +84,7 @@ return (
             <div className="reparation-services">
               {r.interventions?.map((i: any) => (
                 <span key={i.nom} className="service-chip">
-                  {i.nom} • {i.prix} 
+                  {i.nom} • {i.prix} €
                 </span>
               ))}
             </div>
