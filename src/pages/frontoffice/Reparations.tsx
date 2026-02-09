@@ -76,7 +76,7 @@ return (
               <div className="detail-item">
                 <span className="detail-label">Total</span>
                 <span className="detail-value">
-                  {r.montant_total} €
+                  {r.montant_total} Ar
                 </span>
               </div>
             </div>
