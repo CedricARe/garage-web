@@ -125,5 +125,16 @@ export const getReparationsPayees = async (): Promise<any[]> => {
     }
   }
   
+  
   return reparationsPayees;
+};
+
+// --- Paiements par réparation ---
+export const getPaiementsByReparation = async (reparationId: string): Promise<any[]> => {
+  const q = query(
+    collection(db, 'paiements'),
+    where('id_reparation', '==', reparationId)
+  );
+  const querySnapshot = await getDocs(q);
+  return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 };

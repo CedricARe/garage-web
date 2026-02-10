@@ -1,129 +1,279 @@
-/* Reset */
+/* src/pages/frontoffice/frontoffice.css */
+
+:root {
+  --primary-gradient: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+  --secondary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --dark-bg: #1a1a2e;
+  --card-bg: rgba(30, 30, 46, 0.95);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --badge-warning: #f1c40f;
+  --badge-success: #2ed573;
+  --badge-danger: #ff4757;
+  --badge-secondary: #95a5a6;
+  --badge-primary: #3498db;
+  --icon-color: #F7931E;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-}
-/* Réparations cards extras */
-.reparation-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.25rem;
-  font-size: 0.9rem;
-  color: #ccc;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
 }
 
-.reparation-client {
-  opacity: 0.9;
+body {
+  background: var(--dark-bg);
+  color: var(--text-primary);
 }
 
-/* Liste interventions */
-.reparation-services {
-  margin-top: 1.25rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.service-chip {
-  background: rgba(230, 57, 70, 0.15);
-  color: #e63946;
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-/* Container */
+/* Conteneur global */
 .frontoffice-container {
-  padding: 3rem 2rem;
-  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-  color: #fff;
+  width: 100%;
+  padding: 40px 60px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 }
 
 /* Header */
 .frontoffice-header {
-  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .frontoffice-title {
-  font-size: 2.3rem;
-  font-weight: 800;
-  margin-bottom: 0.5rem;
+  font-size: 36px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.frontoffice-title svg {
+  width: 36px;
+  height: 36px;
+  fill: var(--icon-color);
 }
 
 .frontoffice-subtitle {
-  color: #888;
-  font-size: 1rem;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-secondary);
 }
 
-/* Table */
-.frontoffice-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: #1f1f1f;
-  border-radius: 16px;
+/* Grid des cartes */
+.interventions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+/* Cartes de réparations */
+.intervention-card {
+  background: var(--card-bg);
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.frontoffice-table thead {
-  background: linear-gradient(90deg, #e63946, #d62839);
+.intervention-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
-.frontoffice-table th {
-  padding: 1rem;
-  text-align: left;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+.card-stripe {
+  height: 6px;
+  background: var(--primary-gradient);
+  width: 100%;
 }
 
-.frontoffice-table td {
-  padding: 1rem;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-  font-size: 0.95rem;
+.card-content {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.frontoffice-table tr:hover {
-  background: rgba(230, 57, 70, 0.08);
+/* Titre de la carte avec icône voiture */
+.intervention-title {
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
 }
 
-.frontoffice-table tr:last-child td {
-  border-bottom: none;
+.intervention-title svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--icon-color);
+}
+
+/* Meta info */
+.reparation-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.reparation-client {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.reparation-client svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--icon-color);
 }
 
 /* Badges */
 .badge {
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
   font-weight: 600;
+  border-radius: 8px;
+  color: #fff;
+  text-transform: uppercase;
 }
 
-.badge-success {
-  background: rgba(46, 204, 113, 0.2);
-  color: #2ecc71;
+.badge-warning { background-color: var(--badge-warning); }
+.badge-success { background-color: var(--badge-success); }
+.badge-danger { background-color: var(--badge-danger); }
+.badge-secondary { background-color: var(--badge-secondary); }
+.badge-primary { background-color: var(--badge-primary); }
+
+.badge svg {
+  width: 12px;
+  height: 12px;
+  fill: white;
 }
 
-.badge-warning {
-  background: rgba(241, 196, 15, 0.2);
-  color: #f1c40f;
+/* Détails de la carte */
+.intervention-details {
+  display: flex;
+  gap: 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color);
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.detail-value {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.detail-divider {
+  width: 1px;
+  background: var(--border-color);
+}
+
+/* Services */
+.reparation-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.service-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.service-chip svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--icon-color);
+}
+
+/* Table Clients */
+.frontoffice-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.frontoffice-table th,
+.frontoffice-table td {
+  padding: 16px 24px;
+  text-align: left;
+}
+
+.frontoffice-table th {
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.frontoffice-table tbody tr {
+  border-bottom: 1px solid var(--border-color);
+  transition: background 0.3s ease;
+}
+
+.frontoffice-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
 }
 
 /* Responsive */
+@media (max-width: 1024px) {
+  .frontoffice-container {
+    padding: 20px 30px;
+  }
+  .frontoffice-title {
+    font-size: 28px;
+  }
+}
+
 @media (max-width: 768px) {
   .frontoffice-container {
-    padding: 2rem 1rem;
+    padding: 20px;
   }
-
   .frontoffice-title {
-    font-size: 1.8rem;
-  }
-
-  .frontoffice-table {
-    font-size: 0.85rem;
+    font-size: 24px;
   }
 }
